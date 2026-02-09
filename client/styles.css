@@ -1,0 +1,73 @@
+/* Page background */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#1f3c88,#39a2db);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Main container */
+.container{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+/* Title */
+h1{
+    margin-bottom:10px;
+    color:#1f3c88;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#555;
+}
+
+/* Inputs */
+input, select{
+    width:90%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+input:focus, select:focus{
+    border-color:#1f3c88;
+}
+
+/* Button */
+button{
+    width:95%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#1f3c88;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#163172;
+}
+
+/* Dashboard list */
+#list p{
+    background:#f2f2f2;
+    padding:10px;
+    border-radius:8px;
+    margin:8px 0;
+}

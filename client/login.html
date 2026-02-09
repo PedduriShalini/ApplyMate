@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ApplyMate Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ApplyMate</h1>
+    <h2>Login</h2>
+
+    <form id="loginForm">
+
+        <div>
+            <input type="email" id="email" placeholder="Email" required>
+        </div>
+
+        <div>
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p style="margin-top:15px;">
+            Don't have an account?
+            <a href="register.html">Register</a>
+        </p>
+
+    </form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("loginForm");
+
+form.addEventListener("submit", async function(e) {
+
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
+
+        const data = await response.json();
+
+        if(data.message === "Login successful"){
+
+            // save token in browser
+            localStorage.setItem("token", data.token);
+
+            // go to dashboard
+            window.location.href = "dashboard.html";
+        }
+        else{
+            alert(data.message);
+        }
+
+    } catch(err){
+        console.log(err);
+        alert("Server error");
+    }
+
+});
+
+</script>
+
+</body>
+</html>

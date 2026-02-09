@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ApplyMate Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ApplyMate Dashboard</h1>
+
+    <button onclick="logout()" style="background:#d9534f; margin-bottom:20px;">
+        Logout
+    </button>
+
+    <h3>Add New Application</h3>
+
+    <form id="appForm">
+
+        <input type="text" id="company" placeholder="Company Name" required>
+
+        <input type="text" id="role" placeholder="Role" required>
+
+        <select id="status">
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Selected">Selected</option>
+        </select>
+        <button onclick="deleteUser('${user._id}')">Delete</button>
+
+
+        <button type="submit">Add Application</button>
+
+    </form>
+
+    <h3>Your Applications</h3>
+
+    <div id="list"></div>
+
+</div>
+
+<script>
+
+// -------- PROTECT PAGE (very important) --------
+const token = localStorage.getItem("token");
+
+// if no token → go back to login
+if(!token){
+    window.location.href = "login.html";
+}
+
+// -------- LOGOUT --------
+function logout(){
+    localStorage.removeItem("token");
+    window.location.href = "login.html";
+}
+
+const form = document.getElementById("appForm");
+const list = document.getElementById("list");
+
+// ADD APPLICATION
+form.addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const company = document.getElementById("company").value;
+    const role = document.getElementById("role").value;
+    const status = document.getElementById("status").value;
+
+    const response = await fetch("http://localhost:5000/api/applications/add", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({ company, role, status })
+    });
+
+    const data = await response.json();
+    alert(data.message);
+
+    loadApplications();
+});
+
+// LOAD USER APPLICATIONS
+async function loadApplications(){
+
+    const response = await fetch("http://localhost:5000/api/applications/all", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const apps = await response.json();
+
+    list.innerHTML = "";
+
+    apps.forEach(app => {
+        const item = document.createElement("p");
+        item.innerText = app.company + " - " + app.role + " (" + app.status + ")";
+        list.appendChild(item);
+    });
+}
+
+// load applications when page opens
+loadApplications();
+
+</script>
+
+</body>
+</html>

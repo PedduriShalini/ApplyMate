@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ApplyMate Register</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ApplyMate</h1>
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+
+        <div>
+            <input type="text" id="name" placeholder="Full Name" required>
+        </div>
+
+        <div>
+            <input type="email" id="email" placeholder="Email" required>
+        </div>
+
+        <div>
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <div>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        </div>
+
+        <button type="submit">Register</button>
+
+        <p style="margin-top:15px;">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </form>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registerForm");
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword){
+        alert("Passwords do not match");
+        return;
+    }
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/auth/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                password
+            })
+        });
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        // optional redirect after successful registration
+        if(data.message === "User registered successfully"){
+            window.location.href = "login.html";
+        }
+
+    } catch(err){
+        console.log(err);
+        alert("Server error");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
